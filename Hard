@@ -1,1 +1,78 @@
+15_3Sum.c
+int** threeSum(int* nums, int numsSize, int* returnSize, int** returnColumnSizes)
+{
+    int** result = malloc(numsSize * numsSize * sizeof(int*));
+    *returnColumnSizes = malloc(numsSize * numsSize * sizeof(int));
+    *returnSize = 0;
+
+    for(int i = 0; i < numsSize; i++)
+    {
+        for(int j = i + 1; j < numsSize; j++)
+        {
+            for(int k = j + 1; k < numsSize; k++)
+            {
+                if(nums[i] + nums[j] + nums[k] == 0)
+                {
+                    int a = nums[i], b = nums[j], c = nums[k];
+
+                    if(a > b) { int t = a; a = b; b = t; }
+                    if(b > c) { int t = b; b = c; c = t; }
+                    if(a > b) { int t = a; a = b; b = t; }
+
+                    int duplicate = 0;
+
+                    for(int x = 0; x < *returnSize; x++)
+                    {
+                        if(result[x][0] == a &&
+                           result[x][1] == b &&
+                           result[x][2] == c)
+                        {
+                            duplicate = 1;
+                            break;
+                        }
+                    }
+
+                    if(duplicate == 0)
+                    {
+                        result[*returnSize] = malloc(3 * sizeof(int));
+
+                        result[*returnSize][0] = a;
+                        result[*returnSize][1] = b;
+                        result[*returnSize][2] = c;
+
+                        (*returnColumnSizes)[*returnSize] = 3;
+                        (*returnSize)++;
+                    }
+                }
+            }
+        }
+    }
+
+    return result;
+}
+
+
+
+238_Product_of_Array_Except_Self.c
+int* productExceptSelf(int* nums, int numsSize, int* returnSize) {
+    int* answer = (int*)malloc(numsSize * sizeof(int));
+
+    *returnSize = numsSize;
+
+    int left = 1;
+
+    for (int i = 0; i < numsSize; i++) {
+        answer[i] = left;
+        left *= nums[i];
+    }
+
+    int right = 1;
+
+    for (int i = numsSize - 1; i >= 0; i--) {
+        answer[i] *= right;
+        right *= nums[i];
+    }
+
+    return answer;
+}  
 
